@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c182c" />
+  <title>Será que tem na Bíblia?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-950: #070e1a;
+      --navy-900: #0c182c;
+      --navy-800: #132542;
+      --navy-700: #1c355e;
+      --gold-200: #f7e7b4;
+      --gold-400: #d9b25f;
+      --gold-500: #c59b43;
+      --gold-600: #9b7426;
+      --parchment-50: #fbf7ee;
+      --parchment-100: #f4ecda;
+      --parchment-200: #e8dac0;
+      --parchment-300: #d5c19c;
+      --ink-900: #18202c;
+      --ink-700: #334155;
+      --ink-500: #5c6b7e;
+      --emerald-bg: #e7f5ee;
+      --emerald-border: #2e8b57;
+      --emerald-text: #165332;
+      --amber-bg: #fdf3e2;
+      --amber-border: #c58828;
+      --amber-text: #7a4d09;
+      --shadow-royal: 0 22px 55px rgba(4, 9, 18, 0.55), 0 0 0 1px rgba(217, 178, 95, 0.25);
+      --shadow-card: 0 12px 28px rgba(12, 24, 44, 0.14);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: rgba(217, 178, 95, 0.22);
+    }
+
+    html {
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-900);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(217, 178, 95, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 88%, rgba(44, 82, 130, 0.28), transparent 48%),
+        linear-gradient(160deg, var(--navy-950) 0%, var(--navy-900) 52%, var(--navy-800) 100%);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding:
+        max(12px, env(safe-area-inset-top))
+        max(12px, env(safe-area-inset-right))
+        max(20px, env(safe-area-inset-bottom))
+        max(12px, env(safe-area-inset-left));
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(12, 24, 44, 0.86);
+      border: 1px solid rgba(217, 178, 95, 0.35);
+      box-shadow: 0 10px 26px rgba(3, 7, 15, 0.42);
+      backdrop-filter: blur(8px);
+      color: var(--parchment-50);
+      margin-bottom: 14px;
+    }
+
+    .brand-compact {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-crest {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, var(--gold-200), var(--gold-500) 65%, var(--gold-600));
+      color: var(--navy-950);
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(217, 178, 95, 0.28);
+    }
+
+    .brand-title-mini {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.92rem, 2.2vw, 1.08rem);
+      font-weight: 700;
+      color: var(--gold-200);
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+
+    .brand-sub-mini {
+      font-size: 0.78rem;
+      color: rgba(251, 247, 238, 0.76);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost,
+    .btn-gold,
+    .btn-navy,
+    .btn-choice {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-ghost {
+      min-height: 40px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(217, 178, 95, 0.35);
+      color: var(--parchment-50);
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(217, 178, 95, 0.16);
+      border-color: var(--gold-400);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost.muted {
+      opacity: 0.65;
+    }
+
+    .manuscript-card {
+      background: linear-gradient(180deg, var(--parchment-50) 0%, var(--parchment-100) 100%);
+      border-radius: var(--radius-lg);
+      padding: clamp(18px, 3.6vw, 34px);
+      box-shadow: var(--shadow-royal);
+      border: 1.5px solid rgba(197, 155, 67, 0.58);
+      position: relative;
+      overflow: hidden;
+      animation: fadeSlideIn 0.32s ease both;
+    }
+
+    .manuscript-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: calc(var(--radius-lg) - 6px);
+      border: 1px solid rgba(155, 116, 38, 0.26);
+      pointer-events: none;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(12, 24, 44, 0.08);
+      border: 1px solid rgba(155, 116, 38, 0.42);
+      color: var(--navy-800);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1.royal-title {
+      margin: 0 0 10px;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.65rem, 4.4vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--navy-900);
+    }
+
+    h1.royal-title span.gold-accent {
+      color: var(--gold-600);
+    }
+
+    .lead-copy {
+      margin: 0 0 22px;
+      font-size: clamp(0.98rem, 2.1vw, 1.1rem);
+      line-height: 1.62;
+      color: var(--ink-700);
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .field-box {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--parchment-300);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(12, 24, 44, 0.05);
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--navy-900);
+      margin-bottom: 8px;
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink-500);
+      margin-top: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--parchment-300);
+      background: #ffffff;
+      color: var(--ink-900);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .text-input:focus {
+      border-color: var(--navy-700);
+      box-shadow: 0 0 0 3px rgba(28, 53, 94, 0.14);
+    }
+
+    .gender-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .gender-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      padding: 15px 16px;
+      min-height: 92px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--parchment-300);
+      background: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .gender-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-500);
+      box-shadow: var(--shadow-card);
+    }
+
+    .gender-card.selected {
+      background: linear-gradient(145deg, var(--navy-900), var(--navy-800));
+      border-color: var(--gold-400);
+      color: var(--parchment-50);
+      box-shadow: 0 12px 24px rgba(12, 24, 44, 0.24);
+    }
+
+    .gender-card .role-tag {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: clamp(0.95rem, 2vw, 1.06rem);
+      color: var(--navy-900);
+    }
+
+    .gender-card.selected .role-tag {
+      color: var(--gold-200);
+    }
+
+    .gender-card .role-desc {
+      font-size: 0.84rem;
+      color: var(--ink-500);
+      line-height: 1.4;
+    }
+
+    .gender-card.selected .role-desc {
+      color: rgba(251, 247, 238, 0.84);
+    }
+
+    .levels-preview {
+      margin-bottom: 24px;
+      background: rgba(12, 24, 44, 0.04);
+      border: 1px solid rgba(155, 116, 38, 0.28);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .levels-preview-title {
+      margin: 0 0 12px;
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .levels-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .level-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--parchment-200);
+      font-size: 0.84rem;
+      color: var(--ink-700);
+    }
+
+    .level-pill strong {
+      color: var(--navy-900);
+      font-weight: 700;
+    }
+
+    .level-pill span.q-badge {
+      flex: 0 0 auto;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(197, 155, 67, 0.18);
+      color: var(--gold-600);
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+
+    .btn-gold {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 22px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--gold-200) 0%, var(--gold-500) 55%, var(--gold-600) 100%);
+      color: var(--navy-950);
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.98rem, 2.2vw, 1.12rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: 0 10px 24px rgba(155, 116, 38, 0.32);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(155, 116, 38, 0.42);
+    }
+
+    .btn-navy {
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--navy-800), var(--navy-900));
+      color: var(--gold-200);
+      border: 1px solid rgba(217, 178, 95, 0.45);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-navy:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold-400);
+    }
+
+    .hud-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .level-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--navy-900);
+      color: var(--gold-200);
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .progress-meta {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-700);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--parchment-200);
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 1px solid rgba(155, 116, 38, 0.25);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy-800), var(--gold-500));
+      transition: width 0.35s ease;
+    }
+
+    .notice-banner {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(197, 155, 67, 0.14);
+      border: 1px solid rgba(155, 116, 38, 0.38);
+      color: var(--navy-900);
+      font-size: 0.85rem;
+      line-height: 1.45;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .notice-banner.visible {
+      display: block;
+    }
+
+    .question-box {
+      background: #ffffff;
+      border: 1px solid var(--parchment-300);
+      border-radius: var(--radius-md);
+      padding: clamp(16px, 3vw, 24px);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+    }
+
+    .question-kind {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-600);
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.38rem, 3.2vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--navy-900);
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .btn-choice {
+      min-height: 58px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      font-size: clamp(0.96rem, 2.1vw, 1.06rem);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 2px solid transparent;
+    }
+
+    .btn-choice.yes {
+      background: linear-gradient(145deg, var(--navy-900), var(--navy-700));
+      color: var(--parchment-50);
+      border-color: rgba(217, 178, 95, 0.45);
+    }
+
+    .btn-choice.yes:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--gold-300, var(--gold-200));
+      box-shadow: 0 10px 22px rgba(12, 24, 44, 0.25);
+    }
+
+    .btn-choice.no {
+      background: var(--parchment-50);
+      color: var(--navy-900);
+      border-color: var(--gold-500);
+    }
+
+    .btn-choice.no:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #fffdf7;
+      box-shadow: 0 10px 22px rgba(155, 116, 38, 0.2);
+    }
+
+    .btn-choice:disabled {
+      opacity: 0.72;
+      cursor: default;
+      transform: none;
+    }
+
+    .btn-choice.picked-correct {
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      border-color: var(--emerald-border);
+      opacity: 1;
+    }
+
+    .btn-choice.picked-wrong {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+      opacity: 1;
+    }
+
+    .feedback-panel {
+      display: none;
+      border-radius: var(--radius-md);
+      padding: clamp(15px, 2.8vw, 22px);
+      margin-bottom: 18px;
+      border-left: 5px solid var(--gold-500);
+      animation: fadeSlideIn 0.25s ease both;
+    }
+
+    .feedback-panel.visible {
+      display: block;
+    }
+
+    .feedback-panel.correct {
+      background: var(--emerald-bg);
+      border-left-color: var(--emerald-border);
+      color: var(--emerald-text);
+    }
+
+    .feedback-panel.wrong {
+      background: var(--amber-bg);
+      border-left-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .feedback-headline {
+      margin: 0 0 8px;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 2.2vw, 1.18rem);
+      font-weight: 800;
+    }
+
+    .feedback-comfort {
+      margin: 0 0 10px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .feedback-explanation {
+      margin: 0 0 8px;
+      line-height: 1.58;
+      color: var(--ink-900);
+      font-size: 0.95rem;
+    }
+
+    .feedback-ref {
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .level-complete-banner {
+      display: none;
+      background: linear-gradient(145deg, var(--navy-900), var(--navy-800));
+      color: var(--parchment-50);
+      border: 1.5px solid var(--gold-400);
+      border-radius: var(--radius-md);
+      padding: clamp(18px, 3.2vw, 26px);
+      margin-bottom: 16px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .level-complete-banner.visible {
+      display: block;
+      animation: fadeSlideIn 0.3s ease both;
+    }
+
+    .level-complete-banner h2 {
+      margin: 0 0 8px;
+      font-family: 'Cinzel', serif;
+      color: var(--gold-200);
+      font-size: clamp(1.2rem, 2.8vw, 1.55rem);
+    }
+
+    .level-complete-banner p {
+      margin: 0 0 16px;
+      line-height: 1.55;
+      color: rgba(251, 247, 238, 0.9);
+    }
+
+    .summary-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .crown-emblem {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+      background: linear-gradient(145deg, var(--gold-200), var(--gold-500) 65%, var(--gold-600));
+      color: var(--navy-950);
+      box-shadow: 0 12px 28px rgba(155, 116, 38, 0.36);
+      border: 2px solid rgba(12, 24, 44, 0.18);
+    }
+
+    .royal-honor-banner {
+      background: linear-gradient(145deg, var(--navy-900), var(--navy-800));
+      color: var(--parchment-50);
+      border: 2px solid var(--gold-400);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .royal-honor-banner h2 {
+      margin: 0 0 6px;
+      font-family: 'Cinzel', serif;
+      color: var(--gold-200);
+      font-size: clamp(1.25rem, 3vw, 1.65rem);
+    }
+
+    .royal-honor-banner p {
+      margin: 0;
+      line-height: 1.55;
+      color: rgba(251, 247, 238, 0.92);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid var(--parchment-300);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.2rem, 2.8vw, 1.55rem);
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--ink-500);
+      margin-top: 2px;
+    }
+
+    .theme-breakdown {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .theme-row {
+      background: #ffffff;
+      border: 1px solid var(--parchment-200);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .theme-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--navy-900);
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .theme-row-note {
+      font-size: 0.85rem;
+      color: var(--ink-700);
+      line-height: 1.45;
+    }
+
+    .summary-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 9, 18, 0.76);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(14px, env(safe-area-inset-top))
+        max(14px, env(safe-area-inset-right))
+        max(14px, env(safe-area-inset-bottom))
+        max(14px, env(safe-area-inset-left));
+      z-index: 50;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: calc(100dvh - 28px);
+      overflow-y: auto;
+      background: linear-gradient(180deg, var(--parchment-50), var(--parchment-100));
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--gold-500);
+      padding: clamp(18px, 4vw, 28px);
+      box-shadow: var(--shadow-royal);
+      text-align: center;
+      animation: fadeSlideIn 0.24s ease both;
+      margin: auto;
+    }
+
+    .modal-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-600);
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      margin: 0 0 10px;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.25rem, 3vw, 1.58rem);
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.25;
+    }
+
+    .modal-blessing {
+      margin: 0 0 20px;
+      font-size: clamp(0.96rem, 2.2vw, 1.06rem);
+      line-height: 1.58;
+      color: var(--ink-700);
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .levels-list {
+        grid-template-columns: 1fr;
+      }
+
+      .choices-grid,
+      .gender-options,
+      .summary-actions,
+      .modal-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .top-bar {
+        padding: 10px 12px;
+      }
+
+      .brand-sub-mini {
+        max-width: 190px;
+      }
+    }
+
+    @media (min-width: 641px) and (max-width: 900px) {
+      .app-shell {
+        max-width: 720px;
+      }
+
+      .levels-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 901px) {
+      .app-shell {
+        max-width: 860px;
+      }
+    }
+
+    @media (max-height: 520px) and (orientation: landscape) {
+      body {
+        padding-top: 8px;
+        padding-bottom: 10px;
+      }
+
+      .manuscript-card {
+        padding: 14px 18px;
+      }
+
+      .modal-card {
+        padding: 14px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar" aria-label="Barra superior do jogo">
+      <div class="brand-compact">
+        <div class="brand-crest" aria-hidden="true">SB</div>
+        <div>
+          <div class="brand-title-mini">Será que tem na Bíblia?</div>
+          <div class="brand-sub-mini" id="topProfileLabel">Perfil real não selecionado</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn-ghost" id="btnToggleSound" aria-pressed="true">
+          <span id="soundIcon" aria-hidden="true">🔊</span>
+          <span id="soundLabel">Som: Ligado</span>
+        </button>
+        <button type="button" class="btn-ghost" id="btnChangeProfile">
+          Perfil
+        </button>
+        <button type="button" class="btn-ghost" id="btnExitGame">
+          Sair
+        </button>
+      </div>
+    </header>
+
+    <main class="manuscript-card">
+      <section id="welcomeScreen" class="screen active" aria-labelledby="welcomeTitle">
+        <div class="hero-badge">Manuscrito Real • 7 Níveis • 62 Perguntas</div>
+        <h1 class="royal-title" id="welcomeTitle">
+          Será que <span class="gold-accent">tem na Bíblia?</span>
+        </h1>
+        <p class="lead-copy" id="welcomeLead">
+          Descubra o que realmente consta nas Escrituras e o que nasceu de ditados populares, tradições artísticas ou leituras fora do contexto. Informe seu nome ou apelido e escolha o seu perfil real para adaptar toda a linguagem do jogo.
+        </p>
+
+        <div class="setup-grid">
+          <div class="field-box">
+            <label class="field-label" for="playerNameInput">Como você gostaria de ser chamado? (Nome ou apelido)</label>
+            <input
+              type="text"
+              id="playerNameInput"
+              class="text-input"
+              maxlength="32"
+              placeholder="Ex.: Davi, Ester, Lucas, Bia..."
+              autocomplete="given-name"
+            />
+            <span class="field-hint">Salvo automaticamente no seu navegador para saudações, conquistas e despedida.</span>
+          </div>
+
+          <div class="field-box">
+            <span class="field-label">Escolha o seu sexo / perfil real:</span>
+            <div class="gender-options" role="radiogroup" aria-label="Sexo do jogador">
+              <button type="button" class="gender-card" id="genderMaleBtn" data-gender="male" role="radio" aria-checked="false">
+                <span class="role-tag">Masculino • Filho do Rei / Príncipe</span>
+                <span class="role-desc">Concordância no masculino, títulos reais e mensagens adaptadas a você.</span>
+              </button>
+              <button type="button" class="gender-card" id="genderFemaleBtn" data-gender="female" role="radio" aria-checked="false">
+                <span class="role-tag">Feminino • Filha do Rei / Princesa</span>
+                <span class="role-desc">Concordância no feminino, títulos reais e mensagens adaptadas a você.</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="levels-preview">
+          <h2 class="levels-preview-title">Jornada de 7 Níveis Temáticos (62 perguntas por partida)</h2>
+          <ul class="levels-list">
+            <li class="level-pill"><strong>1. Os Evangelhos</strong> <span class="q-badge">3 perguntas</span></li>
+            <li class="level-pill"><strong>2. A Salvação</strong> <span class="q-badge">5 perguntas</span></li>
+            <li class="level-pill"><strong>3. O Antigo Testamento</strong> <span class="q-badge">8 perguntas</span></li>
+            <li class="level-pill"><strong>4. Profetas</strong> <span class="q-badge">10 perguntas</span></li>
+            <li class="level-pill"><strong>5. Cartas Apostólicas e Igreja</strong> <span class="q-badge">13 perguntas</span></li>
+            <li class="level-pill"><strong>6. Sabedoria, Cânticos e Poesia</strong> <span class="q-badge">15 perguntas</span></li>
+            <li class="level-pill"><strong>7. Volta de Cristo e Escatologia</strong> <span class="q-badge">18 perguntas</span></li>
+          </ul>
+        </div>
+
+        <button type="button" class="btn-gold" id="btnStartGame">
+          Iniciar Jornada Bíblica
+        </button>
+      </section>
+
+      <section id="gameScreen" class="screen" aria-live="polite">
+        <div class="hud-header">
+          <span class="level-chip" id="hudLevelBadge">Nível 1 de 7 • Os Evangelhos</span>
+          <span class="progress-meta" id="hudProgressText">Pergunta 1 de 3 • Acertos: 0</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="notice-banner" id="recycledNotice"></div>
+
+        <article class="question-box">
+          <span class="question-kind" id="questionKind">Afirmação / Tradição</span>
+          <p class="question-text" id="questionText"></p>
+        </article>
+
+        <div class="choices-grid">
+          <button type="button" class="btn-choice yes" id="btnChoiceYes" data-answer="true">
+            Tem na Bíblia
+          </button>
+          <button type="button" class="btn-choice no" id="btnChoiceNo" data-answer="false">
+            Não tem na Bíblia
+          </button>
+        </div>
+
+        <div class="feedback-panel" id="feedbackPanel">
+          <h3 class="feedback-headline" id="feedbackHeadline"></h3>
+          <p class="feedback-comfort" id="feedbackComfort"></p>
+          <p class="feedback-explanation" id="feedbackExplanation"></p>
+          <p class="feedback-ref" id="feedbackRef"></p>
+        </div>
+
+        <div id="nextActionArea" style="display: none;">
+          <button type="button" class="btn-navy" id="btnNextQuestion" style="width: 100%;">
+            Próxima pergunta
+          </button>
+        </div>
+
+        <div class="level-complete-banner" id="levelCompleteBanner">
+          <h2 id="levelCompleteTitle">Nível concluído!</h2>
+          <p id="levelCompleteMessage"></p>
+          <button type="button" class="btn-gold" id="btnAdvanceLevel">
+            Avançar para o próximo nível
+          </button>
+        </div>
+      </section>
+
+      <section id="summaryScreen" class="screen" aria-labelledby="summaryTitle">
+        <div class="summary-header">
+          <div class="crown-emblem" id="summaryEmblem" aria-hidden="true">👑</div>
+          <h1 class="royal-title" id="summaryTitle">Resumo da Jornada</h1>
+          <p class="lead-copy" id="summarySubtitle" style="margin-bottom: 0;"></p>
+        </div>
+
+        <div class="royal-honor-banner" id="royalHonorBanner" style="display: none;">
+          <h2 id="royalHonorTitle"></h2>
+          <p id="royalHonorText"></p>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-num" id="statTotalCorrect">0/62</div>
+            <div class="stat-label">Acertos no total</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statLevel7Score">0/18</div>
+            <div class="stat-label">Nível 7 (Escatologia)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statAccuracy">0%</div>
+            <div class="stat-label">Aproveitamento</div>
+          </div>
+        </div>
+
+        <div class="theme-breakdown" id="themeBreakdown"></div>
+
+        <div class="summary-actions">
+          <button type="button" class="btn-gold" id="btnPlayAgain">
+            Nova partida (novas perguntas)
+          </button>
+          <button type="button" class="btn-navy" id="btnSummaryExit">
+            Sair do jogo
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="farewellModal" role="dialog" aria-modal="true" aria-labelledby="farewellTitle">
+    <div class="modal-card">
+      <span class="modal-tag" id="farewellRoleTag">FILHO DO REI • PRÍNCIPE</span>
+      <h2 class="modal-title" id="farewellHeadline">LEIA A BÍBLIA PERIODICAMENTE E SEJA ABENÇOADO</h2>
+      <p class="modal-blessing" id="farewellBlessing"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-navy" id="btnResumeGame">
+          Voltar ao jogo
+        </button>
+        <button type="button" class="btn-ghost" id="btnGoWelcomeFromModal" style="color: var(--navy-900); border-color: var(--parchment-300); background: #fff; justify-content: center;">
+          Tela inicial
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      GENDER: "sqtnb_gender_v1",
+      PLAYER_NAME: "sqtnb_player_name_v1",
+      SEEN_BY_LEVEL: "sqtnb_seen_by_level_v1",
+      SOUND: "sqtnb_sound_enabled_v1"
+    };
+
+    const LEVELS_CONFIG = [
+      {
+        level: 1,
+        count: 3,
+        title: "Os Evangelhos",
+        focus: "vida, ministério, ensinamentos e episódios de Jesus"
+      },
+      {
+        level: 2,
+        count: 5,
+        title: "A Salvação",
+        focus: "graça, fé, arrependimento, redenção e nova vida em Cristo"
+      },
+      {
+        level: 3,
+        count: 8,
+        title: "O Antigo Testamento",
+        focus: "histórias, personagens, alianças e eventos fundamentais"
+      },
+      {
+        level: 4,
+        count: 10,
+        title: "Profetas",
+        focus: "mensagens proféticas, contexto histórico e o que realmente está escrito"
+      },
+      {
+        level: 5,
+        count: 13,
+        title: "Cartas Apostólicas e Igreja Primitiva",
+        focus: "Atos, epístolas, doutrina e vida cristã inicial"
+      },
+      {
+        level: 6,
+        count: 15,
+        title: "Sabedoria, Cânticos e Poesia Bíblica",
+        focus: "Salmos, Provérbios, Jó, Eclesiastes e figuras de linguagem"
+      },
+      {
+        level: 7,
+        count: 18,
+        title: "A Volta de Cristo e Escatologia Bíblica",
+        focus: "segunda vinda, esperança cristã, promessas e pegadinhas comuns"
+      }
+    ];
+
+    const QUESTION_BANK = {
+      1: [
+        {
+          id: "l1_01",
+          kind: "Episódio nos Evangelhos",
+          statement: "Jesus andou sobre as águas do mar da Galileia e estendeu a mão para Pedro quando ele começou a afundar.",
+          answer: true,
+          explanation: "É um dos relatos marcantes do ministério de Jesus após a multiplicação dos pães: Pedro caminha por um momento olhando para Jesus e, ao temer o vento, começa a afundar até ser socorrido.",
+          reference: "Mateus 14:22-33; Marcos 6:45-52; João 6:16-21"
+        },
+        {
+          id: "l1_02",
+          kind: "Tradição Popular vs. Texto",
+          statement: "Os Evangelhos afirmam explicitamente que eram três Reis Magos e dão o nome de Belchior, Gaspar e Baltazar a cada um deles.",
+          answer: false,
+          explanation: "Mateus fala de 'magos vindos do Oriente' que levaram três presentes (ouro, incenso e mirra), mas não fixa o número de visitantes nem cita nomes próprios. Esses nomes e o número três surgiram na tradição cristã posterior.",
+          reference: "Mateus 2:1-12"
+        },
+        {
+          id: "l1_03",
+          kind: "Ensinamento de Jesus",
+          statement: "Jesus ensinou que o maior mandamento consiste em amar a Deus sobre todas as coisas e amar ao próximo como a si mesmo.",
+          answer: true,
+          explanation: "Quando questionado sobre qual era o maior mandamento da Lei, Jesus resumiu toda a Lei e os Profetas nesses dois mandamentos inseparáveis de amor a Deus e ao próximo.",
+          reference: "Mateus 22:34-40; Marcos 12:28-31; Lucas 10:25-28"
+        },
+        {
+          id: "l1_04",
+          kind: "Nascimento de Jesus",
+          statement: "Lucas relata que, ao nascer, Jesus foi deitado numa manjedoura porque não havia lugar para José e Maria na hospedaria.",
+          answer: true,
+          explanation: "Por causa do recenseamento ordenado por César Augusto, José e Maria foram a Belém e, sem vaga na hospedaria, o menino foi envolto em panos e colocado numa manjedoura.",
+          reference: "Lucas 2:1-7"
+        },
+        {
+          id: "l1_05",
+          kind: "Tradição Natalina",
+          statement: "Nos Evangelhos, um boi e um jumento aparecem ao lado da manjedoura aquecendo o bebê Jesus na noite do nascimento.",
+          answer: false,
+          explanation: "Embora presépios tradicionais frequentemente incluam bois e jumentos, os relatos do nascimento em Mateus e Lucas não mencionam animais no estábulo ou na manjedoura.",
+          reference: "Lucas 2:6-16; Mateus 2:1-11"
+        },
+        {
+          id: "l1_06",
+          kind: "Ministério de Jesus",
+          statement: "A primeira sinal público registrado no Evangelho de João foi a transformação de água em vinho num casamento em Caná da Galileia.",
+          answer: true,
+          explanation: "João apresenta as bodas de Caná como o início dos sinais de Jesus, manifestando a sua glória e levando os discípulos a crerem nele.",
+          reference: "João 2:1-11"
+        }
+      ],
+      2: [
+        {
+          id: "l2_01",
+          kind: "Doutrina da Graça",
+          statement: "A Bíblia ensina que a salvação pela graça mediante a fé é um dom de Deus e não resultado de obras humanas para que ninguém se glorie.",
+          answer: true,
+          explanation: "A teologia paulina destaca que a justificação e a salvação têm origem na graça de Deus e são recebidas pela fé, enquanto as boas obras são fruto da nova vida e não moeda de compra da salvação.",
+          reference: "Efésios 2:8-10; Romanos 3:23-24"
+        },
+        {
+          id: "l2_02",
+          kind: "Pegadinha Comum",
+          statement: "A frase literal 'Deus ajuda a quem cedo madruga' é um versículo bíblico sobre salvação e diligência.",
+          answer: false,
+          explanation: "Embora a Bíblia valorize a diligência e o trabalho honesto, essa expressão exata é um provérbio popular e não consta nas Escrituras.",
+          reference: "Provérbios 6:6-11 (sobre diligência, sem a frase literal)"
+        },
+        {
+          id: "l2_03",
+          kind: "Arrependimento e Fé",
+          statement: "No ensino do Novo Testamento, o arrependimento envolve mudança de mente e direção (metanoia) voltando-se para Deus com fé.",
+          answer: true,
+          explanation: "Arrepender-se na Escritura não é apenas sentir tristeza momentânea, mas voltar-se de coração para Deus abandonando o caminho do pecado e confiando em Cristo.",
+          reference: "Marcos 1:15; Atos 3:19; 2 Coríntios 7:10"
+        },
+        {
+          id: "l2_04",
+          kind: "Redenção em Cristo",
+          statement: "Segundo o Novo Testamento, o perdão dos pecados e a reconciliação com Deus estão centrados na morte expiatória e na ressurreição de Jesus Cristo.",
+          answer: true,
+          explanation: "A cruz e a ressurreição de Jesus são o fundamento da redenção cristã: Ele pagou o preço do pecado e venceu a morte, abrindo acesso ao Pai.",
+          reference: "Romanos 5:8-11; 1 Pedro 2:24; 1 Coríntios 15:3-4"
+        },
+        {
+          id: "l2_05",
+          kind: "Nova Vida",
+          statement: "A expressão 'nascer de novo' foi usada por Jesus para explicar a necessidade de uma regeneração espiritual operada pelo Espírito.",
+          answer: true,
+          explanation: "Na conversa com Nicodemos, Jesus distingue o nascimento físico ('da carne') do nascimento espiritual ('da água e do Espírito'), indispensável para ver e entrar no Reino de Deus.",
+          reference: "João 3:3-8"
+        },
+        {
+          id: "l2_06",
+          kind: "Leitura Fora do Contexto",
+          statement: "A Bíblia afirma que todo aquele que pratica qualquer pecado perde automaticamente a sua identidade como filho ou filha de Deus sem possibilidade de restauração.",
+          answer: false,
+          explanation: "As cartas do Novo Testamento exortam contra o pecado e chamam ao arrependimento constante; quando há queda, há confissão e perdão por meio de Jesus Cristo como nosso advogado.",
+          reference: "1 João 1:9; 1 João 2:1-2"
+        },
+        {
+          id: "l2_07",
+          kind: "Segurança e Graça",
+          statement: "Paulo afirma em Romanos que nada na criação — nem morte, nem vida, nem anjos, nem altura, nem profundidade — pode separar do amor de Deus que está em Cristo Jesus.",
+          answer: true,
+          explanation: "É uma declaração de segurança pastoral baseada não na perfeição humana, mas na fidelidade e no amor de Deus revelado em Cristo Jesus nosso Senhor.",
+          reference: "Romanos 8:38-39"
+        }
+      ],
+      3: [
+        {
+          id: "l3_01",
+          kind: "Mito Popular vs. Antigo Testamento",
+          statement: "O livro de Gênesis afirma que Eva mordeu especificamente uma maçã no jardim do Éden.",
+          answer: false,
+          explanation: "O texto bíblico menciona o 'fruto da árvore que está no meio do jardim' (árvore do conhecimento do bem e do mal), mas não identifica a fruta como maçã.",
+          reference: "Gênesis 2:16-17; Gênesis 3:1-7"
+        },
+        {
+          id: "l3_02",
+          kind: "Aliança no Antigo Testamento",
+          statement: "Deus estabeleceu uma aliança com Noé após o dilúvio e colocou o arco nas nuvens como sinal dessa promessa.",
+          answer: true,
+          explanation: "Após o dilúvio, Deus firmou uma aliança com Noé, seus descendentes e toda criatura viva, garantindo que não mais destruiria a terra com águas de dilúvio.",
+          reference: "Gênesis 9:8-17"
+        },
+        {
+          id: "l3_03",
+          kind: "História do Êxodo",
+          statement: "Moisés recebeu as tábuas dos Dez Mandamentos no monte Sinai após a libertação do povo de Israel da escravidão no Egito.",
+          answer: true,
+          explanation: "Depois de tirar Israel do Egito e conduzi-lo pelo deserto, Deus entregou a Moisés no Sinai as palavras da aliança, conhecidas como os Dez Mandamentos.",
+          reference: "Êxodo 19–20; Deuteronômio 5:1-22"
+        },
+        {
+          id: "l3_04",
+          kind: "Personagem do Antigo Testamento",
+          statement: "Sansão perdeu sua força física extraordinária porque teve a cabeça raspada enquanto dormia no colo de Dalila.",
+          answer: true,
+          explanation: "O segredo do voto nazireu de Sansão envolvia não passar navalha sobre sua cabeça; quando os sete trançados foram raspados, o Senhor se afastou dele e sua força se foi.",
+          reference: "Juízes 16:4-21"
+        },
+        {
+          id: "l3_05",
+          kind: "Pegadinha de Personagens",
+          statement: "Foi Jonas, e não Daniel, quem foi lançado na cova dos leões por continuar orando a Deus três vezes ao dia.",
+          answer: false,
+          explanation: "Quem foi lançado na cova dos leões e livrado por Deus foi o profeta Daniel; Jonas ficou três dias e três noites no ventre de um grande peixe.",
+          reference: "Daniel 6:10-23; Jonas 1:17"
+        },
+        {
+          id: "l3_06",
+          kind: "Aliança Abraâmica",
+          statement: "Deus chamou Abrão (depois Abraão) para sair de sua terra e prometeu fazer dele uma grande nação e abençoar todas as famílias da terra por meio de sua descendência.",
+          answer: true,
+          explanation: "O chamado de Abraão é um marco central da história da redenção no Antigo Testamento, conectando a promessa de descendência e terra à bênção das nações.",
+          reference: "Gênesis 12:1-3; Gênesis 15:1-6"
+        },
+        {
+          id: "l3_07",
+          kind: "Reino de Israel",
+          statement: "Davi foi ungido rei sobre Israel ainda jovem por Samuel antes mesmo de enfrentar Golias no vale de Elá.",
+          answer: true,
+          explanation: "Samuel ungiu Davi entre os filhos de Jessé por ordem do Senhor, e mais tarde Davi se destacou ao enfrentar Golias confiando no nome do Senhor dos Exércitos.",
+          reference: "1 Samuel 16:1-13; 1 Samuel 17:45-50"
+        },
+        {
+          id: "l3_08",
+          kind: "História e Tradição",
+          statement: "A Bíblia diz que a arca de Noé pousou definitivamente sobre o topo de uma montanha coberta de neve chamada 'Monte Ararate' com o nome exato de um pico moderno.",
+          answer: false,
+          explanation: "Gênesis diz que a arca repousou 'sobre os montes de Ararate' (uma região montanhosa histórica), sem descrever um pico específico com o nome exato do monte moderno.",
+          reference: "Gênesis 8:4"
+        },
+        {
+          id: "l3_09",
+          kind: "História de Rute",
+          statement: "Rute, uma mulher moabita, declarou fidelidade à sua sogra Noemi dizendo que o povo de Noemi seria o seu povo e o Deus de Noemi seria o seu Deus.",
+          answer: true,
+          explanation: "A fidelidade de Rute a Noemi na volta para Belém é um dos testemunhos mais comoventes de lealdade e providência no Antigo Testamento.",
+          reference: "Rute 1:16-17"
+        },
+        {
+          id: "l3_10",
+          kind: "Antigo Testamento",
+          statement: "Elias foi arrebatado aos céus num redemoinho acompanhado por um carro e cavalos de fogo, deixando sua capa para Eliseu.",
+          answer: true,
+          explanation: "Após caminharem juntos até o outro lado do Jordão, Elias foi levado ao céu num redemoinho, e Eliseu apanhou a capa que caiu dele.",
+          reference: "2 Reis 2:1-14"
+        }
+      ],
+      4: [
+        {
+          id: "l4_01",
+          kind: "Profecia Messânica",
+          statement: "O livro de Isaías contém uma passagem célebre sobre o Servo sofredor que foi traspassado por nossas transgressões e moído por nossas iniquidades.",
+          answer: true,
+          explanation: "Isaías 53 descreve de forma profunda o Servo que carrega dores e culpas alheias como um cordeiro levado ao matadouro — texto amplamente citado no Novo Testamento em relação a Jesus.",
+          reference: "Isaías 53:3-7; Atos 8:32-35"
+        },
+        {
+          id: "l4_02",
+          kind: "Pegadinha Profética",
+          statement: "O profeta Jeremias escreveu a frase 'A voz que clama no deserto: preparem o caminho do Senhor'.",
+          answer: false,
+          explanation: "Essa profecia pertence ao livro de Isaías e é aplicada pelos Evangelhos ao ministério de João Batista preparando o caminho para Jesus.",
+          reference: "Isaías 40:3; Marcos 1:2-3"
+        },
+        {
+          id: "l4_03",
+          kind: "Contexto Histórico dos Profetas",
+          statement: "Os profetas do Antigo Testamento atuavam apenas como adivinhos do futuro distante e nunca cobravam justiça social, fidelidade à aliança ou arrependimento no presente.",
+          answer: false,
+          explanation: "O ministério profético era profundamente histórico e pastoral: denunciava idolatria, injustiça, opressão e infidelidade à aliança no presente, além de anunciar juízo e esperança futura.",
+          reference: "Amós 5:21-24; Miqueias 6:8; Jeremias 7:5-7"
+        },
+        {
+          id: "l4_04",
+          kind: "Profecia sobre Belém",
+          statement: "O profeta Miqueias anunciou que de Belém Efrata sairia aquele que haveria de governar em Israel e cujas origens são desde os tempos antigos.",
+          answer: true,
+          explanation: "Miqueias 5:2 aponta para a pequena Belém como lugar de origem de um governante singular — passagem lembrada pelos chefes dos sacerdotes e escribas quando Herodes perguntou onde nasceria o Cristo.",
+          reference: "Miqueias 5:2; Mateus 2:4-6"
+        },
+        {
+          id: "l4_05",
+          kind: "Nova Aliança em Jeremias",
+          statement: "Jeremias profetizou uma nova aliança em que Deus poria a sua lei no interior do povo e a escreveria no seu coração.",
+          answer: true,
+          explanation: "Diante da quebra repetida da antiga aliança, Jeremias anuncia uma transformação interior mais profunda, marcada pelo perdão dos pecados e pela presença viva da lei de Deus no coração.",
+          reference: "Jeremias 31:31-34; Hebreus 8:8-12"
+        },
+        {
+          id: "l4_06",
+          kind: "Visão de Ezequiel",
+          statement: "Ezequiel teve uma visão de um vale de ossos secos que voltaram a ter carne, fôlego de vida e se tornaram um grande exército pela palavra de Deus e pelo Espírito.",
+          answer: true,
+          explanation: "A visão do vale de ossos secos simbolizava a esperança de restauração de um povo exilado e sem perspectiva, reavivado pelo sopro/Espírito de Deus.",
+          reference: "Ezequiel 37:1-14"
+        },
+        {
+          id: "l4_07",
+          kind: "Profecia de Joel",
+          statement: "O profeta Joel anunciou que Deus derramaria do seu Espírito sobre toda carne, fazendo filhos e filhas profetizarem.",
+          answer: true,
+          explanation: "No dia de Pentecostes, o apóstolo Pedro cita Joel 2:28-32 para mostrar que o derramamento do Espírito inaugurava o tempo messiânico prometido nas Escrituras.",
+          reference: "Joel 2:28-29; Atos 2:16-21"
+        },
+        {
+          id: "l4_08",
+          kind: "Livro de Jonas",
+          statement: "Quando o profeta Jonas pregou em Nínive, o rei e os habitantes da cidade se arrependeram e se humilharam, e Deus suspendeu a destruição anunciada.",
+          answer: true,
+          explanation: "Contrariando o receio inicial de Jonas, a cidade pagã de Nínive respondeu ao anúncio com jejum e arrependimento, revelando a compaixão de Deus mesmo para com os de fora.",
+          reference: "Jonas 3:5-10; Jonas 4:1-2"
+        },
+        {
+          id: "l4_09",
+          kind: "Profetas Menores",
+          statement: "O livro de Malaquias é o último livro do Antigo Testamento na ordem tradicional cristã e menciona o envio de um mensageiro antes do grande dia do Senhor.",
+          answer: true,
+          explanation: "Malaquias encerra o Antigo Testamento na tradição cristã com exortações sobre fidelidade, pureza do culto e a promessa de um mensageiro que preparará o caminho.",
+          reference: "Malaquias 3:1; Malaquias 4:5-6"
+        },
+        {
+          id: "l4_10",
+          kind: "Pegadinha Profética",
+          statement: "A frase 'O lobo e o cordeiro pastarão juntos e o leão comerá palha como o boi' aparece literalmente no livro de Apocalipse e não em Isaías.",
+          answer: false,
+          explanation: "Essa imagem poética de paz e restauração da criação está em Isaías (capítulos 11 e 65), não no livro de Apocalipse.",
+          reference: "Isaías 11:6-7; Isaías 65:25"
+        },
+        {
+          id: "l4_11",
+          kind: "Profecia de Oséias",
+          statement: "O profeta Oséias recebeu ordem de Deus para casar-se com Gômer como sinal vivo da fidelidade de Deus diante da infidelidade espiritual de seu povo.",
+          answer: true,
+          explanation: "A história conjugal de Oséias funciona como parábola viva e dolorosa da relação entre Deus e Israel, mostrando amor perseverante e desejo de restauração.",
+          reference: "Oséias 1:2-3; Oséias 3:1-3"
+        },
+        {
+          id: "l4_12",
+          kind: "Profecia de Habacuque",
+          statement: "Habacuque expressa confiança em Deus mesmo quando a figueira não floresce e não há fruto na videira, afirmando que o justo viverá pela sua fé.",
+          answer: true,
+          explanation: "Habacuque transita da angústia diante da violência e do caos para uma confiança serena ancorada em Deus, frase ('o justo viverá pela fidelidade/fé') retomada por Paulo.",
+          reference: "Habacuque 2:4; Habacuque 3:17-19"
+        }
+      ],
+      5: [
+        {
+          id: "l5_01",
+          kind: "Atos dos Apóstolos",
+          statement: "No dia de Pentecostes, os discípulos reunidos foram cheios do Espírito Santo e passaram a falar em outras línguas conforme o Espírito lhes concedia.",
+          answer: true,
+          explanation: "Em Jerusalém, durante a festa de Pentecostes, visitantes de diversas regiões ouviram os discípulos anunciar as grandezas de Deus em seus próprios idiomas.",
+          reference: "Atos 2:1-11"
+        },
+        {
+          id: "l5_02",
+          kind: "Tradição vs. Atos",
+          statement: "O livro de Atos registra que Paulo caiu do cavalo na estrada de Damasco quando teve seu encontro com Jesus ressurreto.",
+          answer: false,
+          explanation: "A narrativa de Atos relata uma luz intensa do céu, a queda de Paulo por terra e a voz de Jesus, mas não menciona um cavalo no texto bíblico.",
+          reference: "Atos 9:1-9; Atos 22:6-11; Atos 26:12-18"
+        },
+        {
+          id: "l5_03",
+          kind: "Vida da Igreja Primitiva",
+          statement: "Atos descreve que os primeiros cristãos perseveravam no ensino dos apóstolos, na comunhão, no partir do pão e nas orações.",
+          answer: true,
+          explanation: "Esses quatro pilares resumem a prática comunitária e devocional da igreja primitiva em Jerusalém, acompanhada de generosidade e alegria simples.",
+          reference: "Atos 2:42-47"
+        },
+        {
+          id: "l5_04",
+          kind: "Fruto do Espírito",
+          statement: "Em Gálatas, Paulo lista o fruto do Espírito como amor, alegria, paz, paciência, amabilidade, bondade, fidelidade, mansidão e domínio próprio.",
+          answer: true,
+          explanation: "Note que 'fruto' está no singular: é um caráter único produzido pelo Espírito Santo na vida do cristão, em contraste com as obras da carne.",
+          reference: "Gálatas 5:22-23"
+        },
+        {
+          id: "l5_05",
+          kind: "Leitura Fora do Contexto",
+          statement: "A expressão 'Tudo posso naquele que me fortalece' (Filipenses 4:13) foi escrita por Paulo originalmente como promessa de ganhar medalhas esportivas ou enriquecer.",
+          answer: false,
+          explanation: "No contexto de Filipenses 4, Paulo fala de saber viver tanto na abundância quanto na escassez e na necessidade, dependendo da força de Cristo para enfrentar qualquer situação.",
+          reference: "Filipenses 4:11-13"
+        },
+        {
+          id: "l5_06",
+          kind: "Igreja Primitiva",
+          statement: "A igreja escolheu sete homens cheios do Espírito e de sabedoria — entre eles Estêvão e Filipe — para ajudar no serviço diário e na distribuição de alimentos às viúvas.",
+          answer: true,
+          explanation: "Diante de uma queixa legítima sobre o cuidado das viúvas helenistas, os apóstolos organizaram o serviço diaconal para que a assistência fosse justa e o ministério da palavra não fosse negligenciado.",
+          reference: "Atos 6:1-7"
+        },
+        {
+          id: "l5_07",
+          kind: "Doutrina Apostólica",
+          statement: "Em 1 Coríntios 13, Paulo ensina que, mesmo que alguém fale línguas, tenha ciência ou dê o corpo para ser queimado, sem amor isso nada aproveita.",
+          answer: true,
+          explanation: "O capítulo 13 de 1 Coríntios situa os dons e o conhecimento dentro do propósito maior do amor cristão, que é paciente, bondoso e permanente.",
+          reference: "1 Coríntios 13:1-13"
+        },
+        {
+          id: "l5_08",
+          kind: "Carta de Tiago",
+          statement: "A carta de Tiago afirma que a fé, se não tiver obras, é morta em si mesma, mostrando que a fé verdadeira se manifesta em ações concretas.",
+          answer: true,
+          explanation: "Tiago não contradiz a justificação pela fé de Paulo, mas aponta para o fruto visível: uma fé viva produz obediência e amor prático ao próximo.",
+          reference: "Tiago 2:14-26"
+        },
+        {
+          id: "l5_09",
+          kind: "Carta aos Efésios",
+          statement: "Efésios fala da 'armadura de Deus' — incluindo cinturão da verdade, couraça da justiça, escudo da fé, capacete da salvação e espada do Espírito, que é a palavra de Deus.",
+          answer: true,
+          explanation: "A imagem da armadura convida o cristão a permanecer firme espiritualmente em dependência de Deus, na oração e na verdade do evangelho.",
+          reference: "Efésios 6:10-18"
+        },
+        {
+          id: "l5_10",
+          kind: "Concílio de Jerusalém",
+          statement: "Em Atos 15, os apóstolos e presbíteros se reuniram em Jerusalém e decidiram que os gentios convertidos não precisavam se submeter à circuncisão e à lei cerimonial mosaica para serem salvos.",
+          answer: true,
+          explanation: "O Concílio de Jerusalém foi decisivo para afirmar a unidade da igreja entre judeus e gentios pela graça do Senhor Jesus, pedindo apenas cuidados práticos de convivência.",
+          reference: "Atos 15:1-29"
+        },
+        {
+          id: "l5_11",
+          kind: "Carta aos Romanos",
+          statement: "Paulo escreve em Romanos que 'todos pecaram e carecem da glória de Deus', mostrando a necessidade universal da graça.",
+          answer: true,
+          explanation: "Antes de apresentar a grandiosidade da justificação pela graça, Paulo demonstra que tanto judeus quanto gentios estão sob o pecado e precisam da redenção em Cristo.",
+          reference: "Romanos 3:9-24"
+        },
+        {
+          id: "l5_12",
+          kind: "Igreja Primitiva",
+          statement: "Foi em Antioquia que os discípulos foram chamados pela primeira vez de 'cristãos'.",
+          answer: true,
+          explanation: "Em Antioquia da Síria, onde o evangelho alcançou muitos gregos, surgiu essa designação ('cristãos' — seguidores/partidários de Cristo).",
+          reference: "Atos 11:26"
+        },
+        {
+          id: "l5_13",
+          kind: "Carta aos Hebreus",
+          statement: "O livro de Hebreus apresenta Jesus como o sumo sacerdote superior, que entrou uma única vez no Santo dos Santos com o seu próprio sangue para obter redenção eterna.",
+          answer: true,
+          explanation: "Hebreus compara os sacrifícios repetidos do antigo sistema levítico ao sacrifício definitivo e suficiente de Jesus Cristo.",
+          reference: "Hebreus 9:11-15; Hebreus 10:11-14"
+        },
+        {
+          id: "l5_14",
+          kind: "Pegadinha das Cartas",
+          statement: "A frase 'A limpeza está próxima da santidade' é uma citação direta das cartas de Paulo sobre consagração cristã.",
+          answer: false,
+          explanation: "Embora a Bíblia fale de pureza e santidade, essa frase específica é um ditado moderno e não consta nas cartas de Paulo.",
+          reference: "2 Coríntios 7:1; 1 Tessalonicenses 4:7 (sobre santificação)"
+        }
+      ],
+      6: [
+        {
+          id: "l6_01",
+          kind: "Poesia e Salmos",
+          statement: "O Salmo 23 começa declarando: 'O Senhor é o meu pastor; nada me faltará' e usa imagens pastorais de descanso, guia e proteção.",
+          answer: true,
+          explanation: "É um dos salmos de confiança mais conhecidos, expressando a intimidade e o cuidado protetor de Deus mesmo ao atravessar o vale da sombra da morte.",
+          reference: "Salmo 23:1-6"
+        },
+        {
+          id: "l6_02",
+          kind: "Figura de Linguagem",
+          statement: "Quando os Salmos falam que Deus cobre os fiéis com as suas penas e que eles se abrigam à sombra das suas asas, isso significa que Deus tem literalmente asas de ave.",
+          answer: false,
+          explanation: "Trata-se de metáfora poética (antropomorfismo/imagem de proteção) tirada do cuidado das aves com seus filhotes para expressar refúgio seguro em Deus.",
+          reference: "Salmo 91:4; Salmo 17:8"
+        },
+        {
+          id: "l6_03",
+          kind: "Livro de Provérbios",
+          statement: "Provérbios afirma que 'o temor do Senhor é o princípio da sabedoria' e que o conhecimento do Santo é entendimento.",
+          answer: true,
+          explanation: "Na literatura sapiencial, 'temor do Senhor' não é pavor covarde, mas reverência, confiança e respeito profundo por Deus como ponto de partida da verdadeira sabedoria.",
+          reference: "Provérbios 1:7; Provérbios 9:10"
+        },
+        {
+          id: "l6_04",
+          kind: "Eclesiastes",
+          statement: "O livro de Eclesiastes repete o refrão 'vaidade de vaidades' (hebel — sopro, fumaça, fugacidade) para refletir sobre o caráter passageiro das coisas debaixo do sol.",
+          answer: true,
+          explanation: "A palavra hebraica traduzida por 'vaidade' remete ao que é breve, difícil de agarrar ou passageiro, levando o autor a concluir no fim do livro que o dever do ser humano é temer a Deus e guardar os seus mandamentos.",
+          reference: "Eclesiastes 1:2; Eclesiastes 12:13-14"
+        },
+        {
+          id: "l6_05",
+          kind: "Livro de Jó",
+          statement: "No livro de Jó, os três amigos que inicialmente vão consolá-lo acabam presumindo que todo sofrimento intenso é prova direta de pecado oculto da parte de Jó.",
+          answer: true,
+          explanation: "O livro de Jó desafia uma visão simplista e mecânica do sofrimento, mostrando um homem íntegro que sofre sem culpa específica e que encontra Deus além dos discursos apressados de seus amigos.",
+          reference: "Jó 1:1; Jó 4:7-8; Jó 42:7-8"
+        },
+        {
+          id: "l6_06",
+          kind: "Cântico dos Cânticos",
+          statement: "Cânticos (ou Cantares) é um livro poético da Bíblia que celebra o amor conjugal, a afeição e a beleza entre os amantes.",
+          answer: true,
+          explanation: "Cânticos integra a literatura poética e sapiencial do Antigo Testamento, celebrando o amor fiel e apaixonado em linguagem lírica rica em imagens da natureza.",
+          reference: "Cânticos 2:1-4; Cânticos 8:6-7"
+        },
+        {
+          id: "l6_07",
+          kind: "Salmos de Lamento",
+          statement: "Todos os Salmos da Bíblia são cânticos de vitória e alegria sem espaço para tristeza, angústia ou perguntas a Deus.",
+          answer: false,
+          explanation: "Uma parcela significativa do Saltério é composta por salmos de lamento individual ou coletivo, onde o orante expressa dor, lágrimas e clamor sincero a Deus.",
+          reference: "Salmo 13:1-2; Salmo 22:1; Salmo 88:1-3"
+        },
+        {
+          id: "l6_08",
+          kind: "Provérbios e Palavras",
+          statement: "Provérbios ensina que a resposta branda desvia o furor, mas a palavra dura suscita a ira.",
+          answer: true,
+          explanation: "É uma orientação prática de sabedoria relacional que mostra como o tom da fala influencia conflitos e pacificação.",
+          reference: "Provérbios 15:1"
+        },
+        {
+          id: "l6_09",
+          kind: "Salmo 119",
+          statement: "O Salmo 119 é o capítulo mais longo da Bíblia e gira em torno do amor, da meditação e da obediência à palavra, aos estatutos e aos mandamentos de Deus.",
+          answer: true,
+          explanation: "Estruturado em estrofes acrósticas segundo o alfabeto hebraico, o Salmo 119 exalta a palavra de Deus como lâmpada para os pés e luz para o caminho.",
+          reference: "Salmo 119:1-16; Salmo 119:105"
+        },
+        {
+          id: "l6_10",
+          kind: "Eclesiastes e Tempo",
+          statement: "Eclesiastes apresenta um poema famoso afirmando que há tempo para todo propósito debaixo do céu — tempo de nascer e tempo de morrer, de plantar e de arrancar o que se plantou.",
+          answer: true,
+          explanation: "Eclesiastes 3:1-8 observa os ciclos e contrastes da vida humana sob a soberania de Deus, convidando à humildade e à gratidão.",
+          reference: "Eclesiastes 3:1-11"
+        },
+        {
+          id: "l6_11",
+          kind: "Literatura Sapiencial",
+          statement: "Provérbios apresenta princípios gerais de sabedoria para a vida cotidiana, e não promessas automáticas que anulam imprevistos ou a soberania de Deus.",
+          answer: true,
+          explanation: "Provérbios são máximas de sabedoria prática ('em regra geral, este é o caminho da prudência'), que devem ser lidas em conjunto com livros como Jó e Eclesiastes.",
+          reference: "Provérbios 16:9; Provérbios 22:3"
+        },
+        {
+          id: "l6_12",
+          kind: "Salmos de Louvor",
+          statement: "O Salmo 150 encerra o livro dos Salmos convocando tudo o que tem fôlego a louvar o Senhor com instrumentos musicais e dança.",
+          answer: true,
+          explanation: "O Saltério começa com a bem-aventurança de quem se deleita na lei do Senhor (Salmo 1) e termina num grande coral de louvor (Salmo 150).",
+          reference: "Salmo 150:1-6"
+        },
+        {
+          id: "l6_13",
+          kind: "Pegadinha Poética",
+          statement: "O versículo 'Alegrai-vos no Senhor sempre; outra vez digo: alegrai-vos' está no livro de Provérbios.",
+          answer: false,
+          explanation: "Essa exortação está na carta de Paulo aos Filipenses (4:4), escrita da prisão, e não no livro de Provérbios.",
+          reference: "Filipenses 4:4"
+        },
+        {
+          id: "l6_14",
+          kind: "Jó e Confiança",
+          statement: "Mesmo no meio da dor e sem ter todas as respostas explicadas, Jó expressa confiança de que o seu Redentor vive e que, no fim, se levantará sobre a terra.",
+          answer: true,
+          explanation: "Em meio ao sofrimento prolongado, Jó manifesta uma esperança profunda na intervenção e vindicação de Deus.",
+          reference: "Jó 19:25-26"
+        },
+        {
+          id: "l6_15",
+          kind: "Provérbios e Coração",
+          statement: "Provérbios exorta a guardar o coração acima de tudo o que se deve guardar, porque dele procedem as fontes da vida.",
+          answer: true,
+          explanation: "Na linguagem bíblica, o coração é o centro das afeições, intenções, decisões e pensamentos — por isso exige cuidado atento.",
+          reference: "Provérbios 4:23"
+        },
+        {
+          id: "l6_16",
+          kind: "Salmos e Criação",
+          statement: "O Salmo 19 afirma que os céus declaram a glória de Deus e o firmamento anuncia a obra das suas mãos.",
+          answer: true,
+          explanation: "O Salmo 19 une o testemunho silencioso e universal da criação ao testemunho revelador da palavra e dos preceitos do Senhor.",
+          reference: "Salmo 19:1-4; Salmo 19:7-11"
+        }
+      ],
+      7: [
+        {
+          id: "l7_01",
+          kind: "Volta de Cristo",
+          statement: "O Novo Testamento ensina que Jesus voltará de modo visível e real, assim como subiu aos céus na presença dos discípulos.",
+          answer: true,
+          explanation: "Na ascensão, os anjos asseguraram aos discípulos que esse mesmo Jesus, que foi elevado ao céu, virá da mesma maneira como o viram subir.",
+          reference: "Atos 1:9-11; 1 Tessalonicenses 4:16"
+        },
+        {
+          id: "l7_02",
+          kind: "Pegadinha Escatológica",
+          statement: "A Bíblia define o dia e a hora exatos da volta de Jesus em cálculos numéricos escondidos nos livros proféticos.",
+          answer: false,
+          explanation: "Jesus afirmou categoricamente que a respeito daquele dia e daquela hora ninguém sabe — nem os anjos nos céus nem o Filho (em sua condição humana terrena/missão), mas somente o Pai.",
+          reference: "Mateus 24:36; Marcos 13:32; Atos 1:7"
+        },
+        {
+          id: "l7_03",
+          kind: "Esperança Cristã",
+          statement: "O livro de Apocalipse termina com a promessa de novos céus e nova terra, onde Deus habitará com o seu povo e enxugará dos olhos toda lágrima.",
+          answer: true,
+          explanation: "A escatologia cristã não termina em destruição vazia, mas na renovação completa da criação e na comunhão plena com Deus, sem morte, luto, pranto ou dor.",
+          reference: "Apocalipse 21:1-5; 2 Pedro 3:13"
+        },
+        {
+          id: "l7_04",
+          kind: "Pegadinha de Apocalipse",
+          statement: "O livro de Apocalipse ensina que os salvos passarão a eternidade tocando harpa flutuando em nuvens sem corpo, trabalho, comunhão ou nova criação.",
+          answer: false,
+          explanation: "Essa imagem vem mais de desenhos e caricaturas populares do que da teologia bíblica, que promete ressurreição, novos céus e nova terra, adoração e serviço restaurado na presença de Deus.",
+          reference: "Apocalipse 21:1-4; Apocalipse 22:3-5; 1 Coríntios 15:42-44"
+        },
+        {
+          id: "l7_05",
+          kind: "Vigilância e Sobriedade",
+          statement: "Os ensinos de Jesus sobre o fim dos tempos enfatizam vigilância espiritual, fidelidade no serviço diário e amor ao próximo, em vez de curiosidade ou sensacionalismo.",
+          answer: true,
+          explanation: "As parábolas escatológicas de Jesus (como as dez virgens, os talentos e as ovelhas e os cabritos) chamam os discípulos à prontidão, fidelidade e misericórdia.",
+          reference: "Mateus 24:42-46; Mateus 25:1-46"
+        },
+        {
+          id: "l7_06",
+          kind: "Segunda Vinda em 1 Tessalonicenses",
+          statement: "Paulo escreve em 1 Tessalonicenses 4 que o próprio Senhor descerá do céu com palavra de ordem, voz de arcanjo e trombeta de Deus, e os mortos em Cristo ressuscitarão primeiro.",
+          answer: true,
+          explanation: "Paulo escreveu esse trecho para consolar cristãos entristecidos com a morte de irmãos na fé, assegurando que eles não perderão a participação na vinda do Senhor.",
+          reference: "1 Tessalonicenses 4:13-18"
+        },
+        {
+          id: "l7_07",
+          kind: "Pegadinha Comum",
+          statement: "A palavra 'Armagedom' aparece no Novo Testamento como o nome de um lugar simbólico/estratégico ligado ao confronto final contra o mal em Apocalipse.",
+          answer: true,
+          explanation: "O termo aparece uma vez no Novo Testamento (Apocalipse 16:16), remetendo ao monte de Megido na história de Israel e representando o cenário decisivo do embate final entre Deus e as forças hostis ao seu reino.",
+          reference: "Apocalipse 16:16"
+        },
+        {
+          id: "l7_08",
+          kind: "A Quarta Besta / Anticristo",
+          statement: "A palavra exata 'anticristo' aparece dezenas de vezes no livro de Apocalipse descrevendo um imperador romano específico.",
+          answer: false,
+          explanation: "Curiosamente, a palavra 'anticristo' não aparece no livro de Apocalipse, mas nas cartas de João (1 João e 2 João), designando espíritos ou ensinos que negam a verdade sobre Jesus Cristo vindo em carne.",
+          reference: "1 João 2:18, 22; 1 João 4:3; 2 João 1:7"
+        },
+        {
+          id: "l7_09",
+          kind: "Paciência de Deus",
+          statement: "2 Pedro explica que a aparente demora na promessa da vinda do Senhor é paciência de Deus, que não quer que ninguém pereça, mas que todos cheguem ao arrependimento.",
+          answer: true,
+          explanation: "Diante de zombadores que duvidavam da promessa, Pedro convida a enxergar o tempo de Deus sob a ótica da paciência e da oportunidade de arrependimento.",
+          reference: "2 Pedro 3:8-10, 15"
+        },
+        {
+          id: "l7_10",
+          kind: "Julgamento e Justiça",
+          statement: "A Bíblia ensina que haverá juízo de Deus e prestação de contas, e que Cristo é o Juiz constituído por Deus para julgar vivos e mortos com justiça.",
+          answer: true,
+          explanation: "A esperança cristã inclui a certeza de que a injustiça não terá a última palavra e que Deus julgará com retidão por meio de Jesus Cristo.",
+          reference: "Atos 10:42; Atos 17:31; 2 Coríntios 5:10"
+        },
+        {
+          id: "l7_11",
+          kind: "O Cordeiro em Apocalipse",
+          statement: "Em Apocalipse 5, quem é digno de abrir o livro e desatar os seus selos é o Leão da tribo de Judá, que se revela como o Cordeiro que foi morto e resgatou pessoas de toda tribo, língua, povo e nação.",
+          answer: true,
+          explanation: "A imagem une realeza messiânica ('Leão de Judá') e entrega sacrificial ('Cordeiro como que morto'), mostrando que a vitória de Deus se dá pelo sacrifício redentor de Cristo.",
+          reference: "Apocalipse 5:5-10"
+        },
+        {
+          id: "l7_12",
+          kind: "Sinais e Falsa Segurança",
+          statement: "Jesus advertiu em Mateus 24 que surgirão falsos cristos e falsos profetas operando grandes sinais e prodígios para enganar, se possível, até os escolhidos.",
+          answer: true,
+          explanation: "O alerta de Jesus chama ao discernimento bíblico e à firmeza na verdade do evangelho em tempos de confusão espiritual.",
+          reference: "Mateus 24:24-25; Marcos 13:22"
+        },
+        {
+          id: "l7_13",
+          kind: "A Cidade Celestial",
+          statement: "Na visão da nova Jerusalém em Apocalipse 21, não há templo ali porque o Senhor Deus Todo-Poderoso e o Cordeiro são o seu templo.",
+          answer: true,
+          explanation: "A presença direta e plena de Deus com o seu povo torna desnecessário qualquer edifício ou intermediário cerimonial separado.",
+          reference: "Apocalipse 21:22"
+        },
+        {
+          id: "l7_14",
+          kind: "Pegadinha Escatológica",
+          statement: "A Bíblia ensina que quem não sabe interpretar todos os símbolos complexos de Apocalipse não pode ter comunhão com Deus nem esperança na salvação.",
+          answer: false,
+          explanation: "A salvação e a comunhão com Deus dependem da graça de Deus recebida pela fé em Jesus Cristo, não de decifrar enigmas proféticos difíceis; a própria bênção de Apocalipse se volta a quem lê, ouve e guarda o que está escrito.",
+          reference: "Apocalipse 1:3; Efésios 2:8"
+        },
+        {
+          id: "l7_15",
+          kind: "Ressurreição Final",
+          statement: "1 Coríntios 15 afirma que a ressurreição de Jesus é as primícias dos que dormem e que, no último inimigo a ser destruído — a morte —, Deus dará a vitória por meio de Cristo.",
+          answer: true,
+          explanation: "A ressurreição de Cristo garante a ressurreição dos que pertencem a Ele e a vitória final sobre a morte.",
+          reference: "1 Coríntios 15:20-26, 54-57"
+        },
+        {
+          id: "l7_16",
+          kind: "Promessa Final",
+          statement: "O livro de Apocalipse encerra com o convite do Espírito e da noiva ('Vem!') e a palavra de Jesus: 'Certamente, venho sem demora', seguida pela graça do Senhor Jesus.",
+          answer: true,
+          explanation: "As últimas palavras do cânon bíblico combinam expectativa vigilante pela vinda de Cristo e a bênção da graça para o povo de Deus.",
+          reference: "Apocalipse 22:17, 20-21"
+        },
+        {
+          id: "l7_17",
+          kind: "Firmeza na Esperança",
+          statement: "Segundo 1 João, todo aquele que tem a esperança em Cristo purifica a si mesmo, assim como Ele é puro.",
+          answer: true,
+          explanation: "A esperança cristã autêntica não gera acomodação ao pecado, mas impulso de santidade e conformidade ao caráter de Cristo.",
+          reference: "1 João 3:2-3"
+        },
+        {
+          id: "l7_18",
+          kind: "Pegadinha sobre o Fim",
+          statement: "A Bíblia diz que o mundo material será totalmente aniquilado no nada absoluto e que o destino final dos salvos é deixar a criação para trás para sempre.",
+          answer: false,
+          explanation: "A esperança bíblica aponta para a renovação/transformação dos céus e da terra ('novos céus e nova terra' onde habita justiça), e não para um abandono niilista da criação redimida.",
+          reference: "2 Pedro 3:10-13; Apocalipse 21:1"
+        },
+        {
+          id: "l7_19",
+          kind: "Certeza da Vitória",
+          statement: "Romanos 8 proclama que a criação aguarda com ardente expectativa a revelação dos filhos de Deus, pois também ela será libertada do cativeiro da corrupção.",
+          answer: true,
+          explanation: "Paulo conecta a redenção dos filhos de Deus à libertação da própria criação que hoje geme sob os efeitos da queda.",
+          reference: "Romanos 8:19-22"
+        },
+        {
+          id: "l7_20",
+          kind: "Perseverança até o Fim",
+          statement: "Jesus disse que aquele que perseverar até o fim será salvo, apontando para uma fé contínua e viva ao longo da caminhada.",
+          answer: true,
+          explanation: "Perseverar até o fim expressa continuidade de fé e fidelidade sustentada pela graça de Deus até a consumação.",
+          reference: "Mateus 24:13; Marcos 13:13"
+        }
+      ]
+    };
+
+    const state = {
+      gender: null,
+      playerName: "",
+      soundEnabled: true,
+      currentLevelIndex: 0,
+      currentQuestionIndex: 0,
+      sessionLevels: [],
+      answers: [],
+      recycledNotice: "",
+      awaitingNext: false,
+      levelJustCompleted: false
+    };
+
+    const SoundFX = (() => {
+      let ctx = null;
+
+      function getContext() {
+        if (!state.soundEnabled) return null;
+        try {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) ctx = new AudioCtx();
+          }
+          if (ctx && ctx.state === "suspended") {
+            ctx.resume().catch(() => {});
+          }
+          return ctx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playTone(freq, duration, type = "triangle", delay = 0, gainPeak = 0.08, endFreq = null) {
+        const ac = getContext();
+        if (!ac) return;
+        try {
+          const now = ac.currentTime + delay;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (endFreq !== null) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
+          }
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.025);
+        } catch (e) {}
+      }
+
+      function createNoiseBuffer(ac, seconds) {
+        const sampleRate = ac.sampleRate;
+        const length = Math.max(1, Math.floor(sampleRate * seconds));
+        const buffer = ac.createBuffer(1, length, sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < length; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+        return buffer;
+      }
+
+      function playBrassNote(freq, startDelay, duration, peakGain = 0.14) {
+        const ac = getContext();
+        if (!ac) return;
+        try {
+          const now = ac.currentTime + startDelay;
+          const osc1 = ac.createOscillator();
+          const osc2 = ac.createOscillator();
+          const filter = ac.createBiquadFilter();
+          const gain = ac.createGain();
+
+          osc1.type = "sawtooth";
+          osc2.type = "triangle";
+          osc1.frequency.setValueAtTime(freq * 0.96, now);
+          osc1.frequency.exponentialRampToValueAtTime(freq, now + 0.045);
+          osc2.frequency.setValueAtTime(freq * 2, now);
+
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(750, now);
+          filter.frequency.exponentialRampToValueAtTime(2400, now + 0.06);
+          filter.frequency.exponentialRampToValueAtTime(1100, now + duration);
+          filter.Q.setValueAtTime(2.6, now);
+
+          const subGain = ac.createGain();
+          subGain.gain.setValueAtTime(0.28, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(peakGain, now + 0.04);
+          gain.gain.setValueAtTime(peakGain * 0.88, now + Math.max(0.05, duration - 0.06));
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc1.connect(filter);
+          osc2.connect(subGain);
+          subGain.connect(filter);
+          filter.connect(gain);
+          gain.connect(ac.destination);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + duration + 0.03);
+          osc2.stop(now + duration + 0.03);
+        } catch (e) {}
+      }
+
+      function trumpetFanfare() {
+        const ac = getContext();
+        if (!ac) return;
+        try {
+          playBrassNote(523.25, 0.0, 0.14, 0.13);
+          playBrassNote(659.25, 0.13, 0.14, 0.13);
+          playBrassNote(783.99, 0.26, 0.42, 0.16);
+        } catch (e) {
+          playTone(523.25, 0.14, "triangle", 0, 0.08);
+          playTone(659.25, 0.14, "triangle", 0.13, 0.08);
+          playTone(783.99, 0.36, "triangle", 0.26, 0.09);
+        }
+      }
+
+      function gentleSighAh() {
+        const ac = getContext();
+        if (!ac) return;
+        try {
+          const now = ac.currentTime;
+          const duration = 0.58;
+          const noiseBuffer = createNoiseBuffer(ac, duration);
+
+          const src = ac.createBufferSource();
+          src.buffer = noiseBuffer;
+          const filter = ac.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(620, now);
+          filter.frequency.exponentialRampToValueAtTime(290, now + duration);
+          filter.Q.setValueAtTime(2.4, now);
+
+          const breathGain = ac.createGain();
+          breathGain.gain.setValueAtTime(0.0001, now);
+          breathGain.gain.linearRampToValueAtTime(0.14, now + 0.08);
+          breathGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          src.connect(filter);
+          filter.connect(breathGain);
+          breathGain.connect(ac.destination);
+          src.start(now);
+          src.stop(now + duration + 0.02);
+
+          playTone(360, 0.24, "sine", 0.02, 0.065, 285);
+          playTone(285, 0.32, "sine", 0.22, 0.055, 220);
+        } catch (e) {
+          playTone(330, 0.28, "sine", 0, 0.06, 230);
+        }
+      }
+
+      function speakLevelUp() {
+        if (!state.soundEnabled) return;
+        const phrase = g("Parabéns, príncipe do rei", "Parabéns, princesa do rei");
+        try {
+          if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return;
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(phrase);
+          utter.lang = "pt-BR";
+          utter.rate = 0.98;
+          utter.pitch = state.gender === "female" ? 1.12 : 0.96;
+          utter.volume = 1.0;
+          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          if (voices && voices.length > 0) {
+            const ptVoice =
+              voices.find((v) => v.lang && v.lang.toLowerCase() === "pt-br") ||
+              voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("pt"));
+            if (ptVoice) utter.voice = ptVoice;
+          }
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
+
+      return {
+        click() {
+          playTone(520, 0.07, "sine", 0, 0.05);
+        },
+        correct() {
+          trumpetFanfare();
+        },
+        gentleMistake() {
+          gentleSighAh();
+        },
+        levelUp() {
+          playTone(523.25, 0.14, "triangle", 0, 0.075);
+          playTone(659.25, 0.16, "triangle", 0.09, 0.075);
+          playTone(783.99, 0.22, "triangle", 0.18, 0.085);
+          setTimeout(() => speakLevelUp(), 220);
+        },
+        crownFanfare() {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((n, idx) => {
+            playTone(n, idx === notes.length - 1 ? 0.48 : 0.16, "triangle", idx * 0.11, 0.09);
+          });
+        }
+      };
+    })();
+
+    function g(maleText, femaleText) {
+      return state.gender === "female" ? femaleText : maleText;
+    }
+
+    function getDisplayName() {
+      const cleaned = (state.playerName || "").trim();
+      if (cleaned) return cleaned;
+      return g("Filho do Rei", "Filha do Rei");
+    }
+
+    function getGreetingName() {
+      const cleaned = (state.playerName || "").trim();
+      return cleaned ? `${cleaned}, ` : "";
+    }
+
+    function getRoleTitleShort() {
+      return g("Filho do Rei", "Filha do Rei");
+    }
+
+    function getRoleTitleNoble() {
+      return g("Príncipe", "Princesa");
+    }
+
+    function getRoleFullLabel() {
+      return `${getRoleTitleShort()} • ${getRoleTitleNoble()}`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function loadSeenByLevel() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.SEEN_BY_LEVEL);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveSeenByLevel(seenMap) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SEEN_BY_LEVEL, JSON.stringify(seenMap));
+      } catch (e) {}
+    }
+
+    function loadInitialPreferences() {
+      try {
+        const savedGender = localStorage.getItem(STORAGE_KEYS.GENDER);
+        if (savedGender === "male" || savedGender === "female") {
+          state.gender = savedGender;
+        }
+        const savedName = localStorage.getItem(STORAGE_KEYS.PLAYER_NAME);
+        if (typeof savedName === "string") {
+          state.playerName = savedName;
+        }
+        const savedSound = localStorage.getItem(STORAGE_KEYS.SOUND);
+        if (savedSound !== null) {
+          state.soundEnabled = savedSound === "true";
+        }
+      } catch (e) {}
+    }
+
+    function savePreferences() {
+      try {
+        if (state.gender) {
+          localStorage.setItem(STORAGE_KEYS.GENDER, state.gender);
+        }
+        localStorage.setItem(STORAGE_KEYS.PLAYER_NAME, (state.playerName || "").trim());
+        localStorage.setItem(STORAGE_KEYS.SOUND, String(state.soundEnabled));
+      } catch (e) {}
+    }
+
+    function pickQuestionsForLevel(levelCfg, seenMap) {
+      const pool = QUESTION_BANK[levelCfg.level] || [];
+      const needed = levelCfg.count;
+      const seenIds = Array.isArray(seenMap[levelCfg.level]) ? seenMap[levelCfg.level] : [];
+      const seenSet = new Set(seenIds);
+
+      const unseenPool = pool.filter((q) => !seenSet.has(q.id));
+      let chosen = [];
+      let recycledCount = 0;
+
+      if (unseenPool.length >= needed) {
+        chosen = shuffleArray(unseenPool).slice(0, needed);
+      } else {
+        chosen = shuffleArray(unseenPool);
+        const remainingNeeded = needed - chosen.length;
+        const orderedSeen = seenIds.filter((id) => pool.some((item) => item.id === id));
+        const oldestIds = orderedSeen.slice(0, remainingNeeded);
+        const oldestSet = new Set(oldestIds);
+        const oldestItems = pool.filter((q) => oldestSet.has(q.id));
+        const extraNeeded = remainingNeeded - oldestItems.length;
+        let fillerItems = [];
+        if (extraNeeded > 0) {
+          const alreadyIds = new Set([...chosen.map((c) => c.id), ...oldestItems.map((o) => o.id)]);
+          const fallbackPool = pool.filter((q) => !alreadyIds.has(q.id));
+          fillerItems = shuffleArray(fallbackPool).slice(0, extraNeeded);
+        }
+        const recycledBatch = shuffleArray([...oldestItems, ...fillerItems]);
+        recycledCount = recycledBatch.length;
+        chosen = shuffleArray([...chosen, ...recycledBatch]);
+      }
+
+      const chosenIds = chosen.map((q) => q.id);
+      const updatedSeen = [...seenIds.filter((id) => !chosenIds.includes(id)), ...chosenIds];
+      const maxHistory = Math.max(1, pool.length - 1);
+      seenMap[levelCfg.level] = updatedSeen.slice(-maxHistory);
+
+      return {
+        questions: chosen,
+        recycledCount
+      };
+    }
+
+    function buildNewSession() {
+      const seenMap = loadSeenByLevel();
+      const recycledNotes = [];
+
+      state.sessionLevels = LEVELS_CONFIG.map((cfg) => {
+        const result = pickQuestionsForLevel(cfg, seenMap);
+        if (result.recycledCount > 0) {
+          recycledNotes.push(`Nível ${cfg.level} (${cfg.title}): ${result.recycledCount}`);
+        }
+        return {
+          levelConfig: cfg,
+          questions: result.questions
+        };
+      });
+
+      saveSeenByLevel(seenMap);
+      state.currentLevelIndex = 0;
+      state.currentQuestionIndex = 0;
+      state.answers = [];
+      state.awaitingNext = false;
+      state.levelJustCompleted = false;
+
+      if (recycledNotes.length > 0) {
+        state.recycledNotice = `${getGreetingName()}${getRoleTitleShort()}, o estoque inédito de perguntas foi reciclado a partir das mais antigas em: ${recycledNotes.join(" • ")}.`;
+      } else {
+        state.recycledNotice = "";
+      }
+    }
+
+    function updateTopBar() {
+      const labelEl = document.getElementById("topProfileLabel");
+      if (state.gender) {
+        const who = (state.playerName || "").trim();
+        labelEl.textContent = who
+          ? `${who} • ${getRoleFullLabel()}`
+          : `${getRoleFullLabel()}`;
+      } else {
+        labelEl.textContent = "Perfil real não selecionado";
+      }
+
+      const soundBtn = document.getElementById("btnToggleSound");
+      const soundIcon = document.getElementById("soundIcon");
+      const soundLabel = document.getElementById("soundLabel");
+      if (state.soundEnabled) {
+        soundBtn.classList.remove("muted");
+        soundBtn.setAttribute("aria-pressed", "true");
+        soundIcon.textContent = "🔊";
+        soundLabel.textContent = "Som: Ligado";
+      } else {
+        soundBtn.classList.add("muted");
+        soundBtn.setAttribute("aria-pressed", "false");
+        soundIcon.textContent = "🔇";
+        soundLabel.textContent = "Som: Mudo";
+      }
+    }
+
+    function updateWelcomeUI() {
+      const maleBtn = document.getElementById("genderMaleBtn");
+      const femaleBtn = document.getElementById("genderFemaleBtn");
+      const nameInput = document.getElementById("playerNameInput");
+
+      if (nameInput && nameInput.value !== state.playerName) {
+        nameInput.value = state.playerName || "";
+      }
+
+      const isMale = state.gender === "male";
+      const isFemale = state.gender === "female";
+
+      maleBtn.classList.toggle("selected", isMale);
+      maleBtn.setAttribute("aria-checked", String(isMale));
+
+      femaleBtn.classList.toggle("selected", isFemale);
+      femaleBtn.setAttribute("aria-checked", String(isFemale));
+
+      const leadEl = document.getElementById("welcomeLead");
+      const startBtn = document.getElementById("btnStartGame");
+      const typedName = (nameInput ? nameInput.value : state.playerName || "").trim();
+      const prefixName = typedName ? `${typedName}, ` : "";
+
+      if (state.gender) {
+        leadEl.textContent = `${prefixName}você está preparado como ${getRoleTitleShort()} (${getRoleTitleNoble()}) para percorrer 7 níveis temáticos (62 perguntas) e descobrir o que realmente está na Bíblia.`;
+        startBtn.textContent = typedName
+          ? `Iniciar Jornada como ${typedName} (${getRoleTitleNoble()})`
+          : `Iniciar Jornada como ${getRoleTitleNoble()}`;
+      } else {
+        leadEl.textContent = `${prefixName}descubra o que realmente consta nas Escrituras e o que nasceu de ditados populares, tradições artísticas ou leituras fora do contexto. Informe seu nome ou apelido e escolha o seu perfil real para adaptar toda a linguagem do jogo.`;
+        startBtn.textContent = "Escolha seu sexo para iniciar";
+      }
+    }
+
+    function showScreen(screenId) {
+      ["welcomeScreen", "gameScreen", "summaryScreen"].forEach((id) => {
+        const el = document.getElementById(id);
+        el.classList.toggle("active", id === screenId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      const levelPack = state.sessionLevels[state.currentLevelIndex];
+      if (!levelPack) return;
+
+      const cfg = levelPack.levelConfig;
+      const q = levelPack.questions[state.currentQuestionIndex];
+      const totalInLevel = levelPack.questions.length;
+      const totalCorrectSoFar = state.answers.filter((a) => a.isCorrect).length;
+
+      state.awaitingNext = false;
+      state.levelJustCompleted = false;
+
+      document.getElementById("hudLevelBadge").textContent =
+        `Nível ${cfg.level} de 7 • ${cfg.title}`;
+      document.getElementById("hudProgressText").textContent =
+        `Pergunta ${state.currentQuestionIndex + 1} de ${totalInLevel} • Acertos: ${totalCorrectSoFar}`;
+
+      const overallAnswered = state.answers.length;
+      const pct = Math.round((overallAnswered / 62) * 100);
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      const noticeEl = document.getElementById("recycledNotice");
+      if (state.recycledNotice && state.currentLevelIndex === 0 && state.currentQuestionIndex === 0) {
+        noticeEl.textContent = state.recycledNotice;
+        noticeEl.classList.add("visible");
+      } else {
+        noticeEl.classList.remove("visible");
+      }
+
+      document.getElementById("questionKind").textContent = `${q.kind} • ${cfg.title}`;
+      document.getElementById("questionText").textContent = q.statement;
+
+      const btnYes = document.getElementById("btnChoiceYes");
+      const btnNo = document.getElementById("btnChoiceNo");
+      btnYes.disabled = false;
+      btnNo.disabled = false;
+      btnYes.className = "btn-choice yes";
+      btnNo.className = "btn-choice no";
+
+      document.getElementById("feedbackPanel").className = "feedback-panel";
+      document.getElementById("nextActionArea").style.display = "none";
+      document.getElementById("levelCompleteBanner").className = "level-complete-banner";
+    }
+
+    function handleAnswer(userChoiceBool) {
+      if (state.awaitingNext || state.levelJustCompleted) return;
+
+      const levelPack = state.sessionLevels[state.currentLevelIndex];
+      const cfg = levelPack.levelConfig;
+      const q = levelPack.questions[state.currentQuestionIndex];
+      const isCorrect = userChoiceBool === q.answer;
+
+      state.awaitingNext = true;
+      state.answers.push({
+        level: cfg.level,
+        levelTitle: cfg.title,
+        questionId: q.id,
+        isCorrect
+      });
+
+      const btnYes = document.getElementById("btnChoiceYes");
+      const btnNo = document.getElementById("btnChoiceNo");
+      btnYes.disabled = true;
+      btnNo.disabled = true;
+
+      if (userChoiceBool === true) {
+        btnYes.classList.add(isCorrect ? "picked-correct" : "picked-wrong");
+      } else {
+        btnNo.classList.add(isCorrect ? "picked-correct" : "picked-wrong");
+      }
+
+      const panel = document.getElementById("feedbackPanel");
+      const headline = document.getElementById("feedbackHeadline");
+      const comfort = document.getElementById("feedbackComfort");
+      const explanation = document.getElementById("feedbackExplanation");
+      const ref = document.getElementById("feedbackRef");
+
+      const answerLabel = q.answer ? "Tem na Bíblia" : "Não tem na Bíblia";
+      const greet = getGreetingName();
+      const roleShort = getRoleTitleShort();
+      const roleNoble = getRoleTitleNoble();
+
+      if (isCorrect) {
+        SoundFX.correct();
+        panel.className = "feedback-panel correct visible";
+        headline.textContent = `Muito bem, ${greet}${roleNoble}! Resposta certa: ${answerLabel}.`;
+        comfort.textContent = g(
+          `Você está firme na leitura, ${roleShort}. Veja o contexto bíblico por trás desta resposta:`,
+          `Você está firme na leitura, ${roleShort}. Veja o contexto bíblico por trás desta resposta:`
+        );
+      } else {
+        SoundFX.gentleMistake();
+        panel.className = "feedback-panel wrong visible";
+        headline.textContent = `${greet}${roleShort}, você errou, mas aprendeu mais sobre a Bíblia.`;
+        comfort.textContent = g(
+          `Não desanime, ${roleNoble}: cada pergunta esclarecida fortalece o seu discernimento. O gabarito é "${answerLabel}" pelo motivo a seguir:`,
+          `Não desanime, ${roleNoble}: cada pergunta esclarecida fortalece o seu discernimento. O gabarito é "${answerLabel}" pelo motivo a seguir:`
+        );
+      }
+
+      explanation.textContent = q.explanation;
+      ref.textContent = `Referência / Contexto: ${q.reference}`;
+
+      const totalCorrectSoFar = state.answers.filter((a) => a.isCorrect).length;
+      const totalInLevel = levelPack.questions.length;
+      document.getElementById("hudProgressText").textContent =
+        `Pergunta ${state.currentQuestionIndex + 1} de ${totalInLevel} • Acertos: ${totalCorrectSoFar}`;
+      document.getElementById("progressFill").style.width =
+        `${Math.round((state.answers.length / 62) * 100)}%`;
+
+      const isLastQuestionInLevel = state.currentQuestionIndex + 1 >= totalInLevel;
+      if (!isLastQuestionInLevel) {
+        document.getElementById("nextActionArea").style.display = "block";
+        document.getElementById("btnNextQuestion").textContent = "Próxima pergunta";
+      } else {
+        showLevelCompletion(cfg);
+      }
+    }
+
+    function showLevelCompletion(cfg) {
+      state.levelJustCompleted = true;
+      const levelAnswers = state.answers.filter((a) => a.level === cfg.level);
+      const levelCorrect = levelAnswers.filter((a) => a.isCorrect).length;
+      const banner = document.getElementById("levelCompleteBanner");
+      const titleEl = document.getElementById("levelCompleteTitle");
+      const msgEl = document.getElementById("levelCompleteMessage");
+      const advBtn = document.getElementById("btnAdvanceLevel");
+
+      const greet = getGreetingName();
+      const roleShort = getRoleTitleShort();
+      const roleNoble = getRoleTitleNoble();
+
+      if (cfg.level < 7) {
+        SoundFX.levelUp();
+        const nextCfg = LEVELS_CONFIG[cfg.level];
+        titleEl.textContent = `Nível ${cfg.level} concluído — ${cfg.title}!`;
+        msgEl.textContent = `${greet}${roleShort} (${roleNoble}), você concluiu ${levelAnswers.length} perguntas deste nível com ${levelCorrect} acerto(s). Prepare-se agora para o Nível ${nextCfg.level}: ${nextCfg.title}.`;
+        advBtn.textContent = `Avançar para o Nível ${nextCfg.level}: ${nextCfg.title}`;
+        banner.classList.add("visible");
+      } else {
+        SoundFX.crownFanfare();
+        titleEl.textContent = `Nível 7 concluído — ${cfg.title}!`;
+        msgEl.textContent = `${greet}${roleShort}, você concluiu as 18 perguntas do nível final com ${levelCorrect} de ${levelAnswers.length} acertos. Vamos ver o resultado da sua jornada!`;
+        advBtn.textContent = "Ver resultado final e Coroa";
+        banner.classList.add("visible");
+      }
+    }
+
+    function advanceFromLevel() {
+      const currentLevel = LEVELS_CONFIG[state.currentLevelIndex].level;
+      if (currentLevel < 7) {
+        state.currentLevelIndex += 1;
+        state.currentQuestionIndex = 0;
+        renderQuestion();
+      } else {
+        renderSummary();
+        showScreen("summaryScreen");
+      }
+    }
+
+    function renderSummary() {
+      const totalQuestions = state.answers.length || 62;
+      const totalCorrect = state.answers.filter((a) => a.isCorrect).length;
+      const level7Answers = state.answers.filter((a) => a.level === 7);
+      const level7Correct = level7Answers.filter((a) => a.isCorrect).length;
+      const acedLevel7 = level7Answers.length === 18 && level7Correct === 18;
+      const accuracy = Math.round((totalCorrect / totalQuestions) * 100);
+
+      const greet = getGreetingName();
+      const roleShort = getRoleTitleShort();
+      const roleNoble = getRoleTitleNoble();
+
+      document.getElementById("statTotalCorrect").textContent = `${totalCorrect}/${totalQuestions}`;
+      document.getElementById("statLevel7Score").textContent = `${level7Correct}/${level7Answers.length || 18}`;
+      document.getElementById("statAccuracy").textContent = `${accuracy}%`;
+
+      const honorBanner = document.getElementById("royalHonorBanner");
+      const honorTitle = document.getElementById("royalHonorTitle");
+      const honorText = document.getElementById("royalHonorText");
+      const emblem = document.getElementById("summaryEmblem");
+      const subtitle = document.getElementById("summarySubtitle");
+
+      if (acedLevel7) {
+        emblem.textContent = "👑";
+        honorBanner.style.display = "block";
+        honorTitle.textContent = g("Você é um Príncipe de Deus!", "Você é uma Princesa de Deus!");
+        honorText.textContent = `${greet}${roleShort}, você gabaritou todas as 18 perguntas do Nível 7 (A Volta de Cristo e Escatologia Bíblica) com honra e firmeza! Receba esta Coroa como símbolo de dedicação ao estudo das Escrituras.`;
+        subtitle.textContent = `Jornada concluída com excelência no nível final, ${getDisplayName()} (${roleNoble}).`;
+      } else {
+        emblem.textContent = "📖";
+        honorBanner.style.display = "none";
+        subtitle.textContent = `${greet}${roleShort}, você concluiu a jornada! Continue estudando a Palavra com calma e alegria para aprofundar ainda mais o seu discernimento.`;
+      }
+
+      const breakdownEl = document.getElementById("themeBreakdown");
+      breakdownEl.innerHTML = "";
+
+      LEVELS_CONFIG.forEach((cfg) => {
+        const items = state.answers.filter((a) => a.level === cfg.level);
+        const hits = items.filter((a) => a.isCorrect).length;
+        const row = document.createElement("div");
+        row.className = "theme-row";
+
+        let note = "";
+        if (hits === cfg.count) {
+          note = g(
+            `Excelente domínio neste nível, ${roleNoble}! Todas as questões respondidas com precisão.`,
+            `Excelente domínio neste nível, ${roleNoble}! Todas as questões respondidas com precisão.`
+          );
+        } else if (hits >= Math.ceil(cfg.count * 0.6)) {
+          note = `Bom desempenho em ${cfg.focus}. Vale revisar os pontos em que houve dúvida.`;
+        } else {
+          note = `Tema rico para novas leituras sobre ${cfg.focus}; cada erro virou aprendizado.`;
+        }
+
+        row.innerHTML = `
+          <div class="theme-row-top">
+            <span>Nível ${cfg.level} • ${cfg.title}</span>
+            <span>${hits}/${cfg.count}</span>
+          </div>
+          <div class="theme-row-note">${note}</div>
+        `;
+        breakdownEl.appendChild(row);
+      });
+    }
+
+    function openFarewellModal() {
+      SoundFX.click();
+      const modal = document.getElementById("farewellModal");
+      const roleTag = document.getElementById("farewellRoleTag");
+      const headline = document.getElementById("farewellHeadline");
+      const blessing = document.getElementById("farewellBlessing");
+
+      const displayName = getDisplayName();
+      const roleShort = getRoleTitleShort();
+
+      roleTag.textContent = `${displayName.toUpperCase()} • ${getRoleFullLabel().toUpperCase()}`;
+      headline.textContent = g(
+        "LEIA A BÍBLIA PERIODICAMENTE E SEJA ABENÇOADO",
+        "LEIA A BÍBLIA PERIODICAMENTE E SEJA ABENÇOADA"
+      );
+      blessing.textContent = g(
+        `Que a Palavra de Deus acompanhe o seu dia a dia, ${displayName}, ${roleShort}, fortalecendo sua fé e sua vida.`,
+        `Que a Palavra de Deus acompanhe o seu dia a dia, ${displayName}, ${roleShort}, fortalecendo sua fé e sua vida.`
+      );
+
+      modal.classList.add("open");
+    }
+
+    function closeFarewellModal() {
+      document.getElementById("farewellModal").classList.remove("open");
+    }
+
+    function selectGender(gender) {
+      state.gender = gender;
+      const nameInput = document.getElementById("playerNameInput");
+      if (nameInput) {
+        state.playerName = nameInput.value.trim();
+      }
+      savePreferences();
+      updateTopBar();
+      updateWelcomeUI();
+      SoundFX.click();
+    }
+
+    function startGame() {
+      const nameInput = document.getElementById("playerNameInput");
+      if (nameInput) {
+        state.playerName = nameInput.value.trim();
+      }
+
+      if (!state.gender) {
+        SoundFX.gentleMistake();
+        updateWelcomeUI();
+        const leadEl = document.getElementById("welcomeLead");
+        const typedName = state.playerName ? `${state.playerName}, ` : "";
+        leadEl.textContent = `${typedName}antes de começar, selecione Masculino (Filho do Rei / Príncipe) ou Feminino (Filha do Rei / Princesa).`;
+        document.getElementById("genderMaleBtn").focus();
+        return;
+      }
+
+      savePreferences();
+      updateTopBar();
+      SoundFX.click();
+      buildNewSession();
+      renderQuestion();
+      showScreen("gameScreen");
+    }
+
+    function bindEvents() {
+      const nameInput = document.getElementById("playerNameInput");
+      nameInput.addEventListener("input", () => {
+        state.playerName = nameInput.value;
+        updateTopBar();
+        updateWelcomeUI();
+      });
+
+      nameInput.addEventListener("blur", () => {
+        state.playerName = nameInput.value.trim();
+        nameInput.value = state.playerName;
+        savePreferences();
+        updateTopBar();
+        updateWelcomeUI();
+      });
+
+      document.getElementById("genderMaleBtn").addEventListener("click", () => selectGender("male"));
+      document.getElementById("genderFemaleBtn").addEventListener("click", () => selectGender("female"));
+      document.getElementById("btnStartGame").addEventListener("click", startGame);
+
+      document.getElementById("btnChoiceYes").addEventListener("click", () => handleAnswer(true));
+      document.getElementById("btnChoiceNo").addEventListener("click", () => handleAnswer(false));
+
+      document.getElementById("btnNextQuestion").addEventListener("click", () => {
+        SoundFX.click();
+        state.currentQuestionIndex += 1;
+        renderQuestion();
+      });
+
+      document.getElementById("btnAdvanceLevel").addEventListener("click", () => {
+        advanceFromLevel();
+      });
+
+      document.getElementById("btnPlayAgain").addEventListener("click", () => {
+        SoundFX.click();
+        buildNewSession();
+        renderQuestion();
+        showScreen("gameScreen");
+      });
+
+      document.getElementById("btnSummaryExit").addEventListener("click", openFarewellModal);
+      document.getElementById("btnExitGame").addEventListener("click", openFarewellModal);
+
+      document.getElementById("btnResumeGame").addEventListener("click", () => {
+        SoundFX.click();
+        closeFarewellModal();
+      });
+
+      document.getElementById("btnGoWelcomeFromModal").addEventListener("click", () => {
+        SoundFX.click();
+        closeFarewellModal();
+        updateWelcomeUI();
+        showScreen("welcomeScreen");
+      });
+
+      document.getElementById("farewellModal").addEventListener("click", (e) => {
+        if (e.target.id === "farewellModal") {
+          closeFarewellModal();
+        }
+      });
+
+      document.getElementById("btnChangeProfile").addEventListener("click", () => {
+        SoundFX.click();
+        updateWelcomeUI();
+        showScreen("welcomeScreen");
+      });
+
+      document.getElementById("btnToggleSound").addEventListener("click", () => {
+        state.soundEnabled = !state.soundEnabled;
+        savePreferences();
+        updateTopBar();
+        if (state.soundEnabled) {
+          SoundFX.click();
+        } else if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+      });
+
+      if ("speechSynthesis" in window && typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+        window.speechSynthesis.onvoiceschanged = () => {};
+      }
+    }
+
+    (function init() {
+      loadInitialPreferences();
+      bindEvents();
+      updateTopBar();
+      updateWelcomeUI();
+    })();
+  </script>
+</body>
+</html>
